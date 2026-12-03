@@ -55,6 +55,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             String userId = jwtProvider.extractUserId(claims);
 
+            if (userId == null){
+                throw new IllegalArgumentException("Missing JWT subject");
+            }
+
             UUID.fromString(userId);
 
             List<String> roles = jwtProvider.extractRoles(claims);
